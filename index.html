@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>José Alberto Yair Ángeles Conde · Desarrollador Full Stack</title>
+  <meta name="description" content="Desarrollador Full Stack con más de 7 años en producción: PHP (Laravel), Python (Django, FastAPI) y TypeScript. Líder técnico y desarrollo con agentes de IA (Claude Code, Codex).">
+  <meta property="og:title" content="José Alberto Yair Ángeles Conde · Desarrollador Full Stack">
+  <meta property="og:description" content="Back-End PHP (Laravel) y Python · Líder técnico · Desarrollo con agentes de IA. Disponible para remoto.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jayacnexodevs.github.io/">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%2358a6ff'%3EJA%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-2: #0f1729;
+      --card: #121b2e;
+      --card-2: #16213a;
+      --line: #24304a;
+      --text: #e6edf3;
+      --muted: #9aa7b8;
+      --faint: #6e7b8f;
+      --blue: #58a6ff;
+      --purple: #bc8cff;
+      --green: #3fb950;
+      --orange: #d97757;
+      --radius: 16px;
+      --max: 1120px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(47,129,247,.18), transparent 60%),
+        radial-gradient(700px 500px at -10% 30%, rgba(137,87,229,.14), transparent 60%),
+        var(--bg);
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 12px; background: var(--card); padding: 8px 12px; z-index: 10; }
+
+    /* Navegación */
+    header.nav {
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.78);
+      border-bottom: 1px solid rgba(36,48,74,.7);
+    }
+    header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .logo { font-weight: 800; letter-spacing: .5px; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .logo span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--blue), var(--purple)); color: #0b1220; font-size: 14px; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav a { color: var(--muted); font-size: 15px; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    @media (max-width: 760px) { nav ul { display: none; } }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+    h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -1px; }
+    h1 .grad { background: linear-gradient(90deg, var(--blue), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 19px; color: #c9d1d9; max-width: 36em; margin: 0 0 28px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+    .btn:hover { text-decoration: none; border-color: #3a4a6b; background: var(--card-2); }
+    .btn.primary { background: linear-gradient(135deg, #2f81f7, #8957e5); border: 0; color: #fff; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--muted); font-size: 14px; }
+    .status i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(63,185,80,.18); }
+
+    .terminal { background: rgba(13,17,23,.92); border: 1px solid #30363d; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); font-family: var(--mono); font-size: 14px; }
+    .terminal .bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+    .terminal .bar i { width: 11px; height: 11px; border-radius: 50%; }
+    .terminal .bar b { margin-left: auto; margin-right: auto; color: var(--faint); font-weight: 400; font-size: 12px; padding-right: 57px; }
+    .terminal pre { margin: 0; padding: 18px 20px 20px; line-height: 2; white-space: pre; overflow-x: auto; color: #c9d1d9; }
+    .t-g { color: var(--green); } .t-b { color: #79c0ff; } .t-w { color: #f0f6fc; }
+    .cursor { display: inline-block; width: 8px; height: 16px; background: #c9d1d9; vertical-align: -3px; animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+    /* Secciones */
+    section { padding: 64px 0; }
+    .kicker { font-family: var(--mono); color: var(--blue); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; }
+    h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.5px; }
+    .sub { color: var(--muted); max-width: 46em; margin: 0 0 36px; }
+
+    /* Números */
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 18px; }
+    .stat strong { display: block; font-size: 34px; line-height: 1.1; background: linear-gradient(90deg, #f0f6fc, #c7d2fe); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Flujo con agentes */
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 28px; counter-reset: step; }
+    .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; }
+    .step::before { counter-increment: step; content: "0" counter(step); font-family: var(--mono); font-size: 12px; color: var(--faint); }
+    .step h3 { margin: 6px 0 4px; font-size: 17px; }
+    .step p { margin: 0; font-size: 14px; color: var(--muted); }
+    .step:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: var(--blue); font-weight: 700; z-index: 1; }
+    .step.ok { border-color: rgba(63,185,80,.5); }
+    @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } .step:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -16px; transform: none; } }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .quote { margin: 28px 0 0; padding: 16px 20px; border-left: 3px solid var(--purple); background: rgba(137,87,229,.08); border-radius: 0 12px 12px 0; color: #c9d1d9; }
+
+    /* Proyectos */
+    .project { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-bottom: 22px; }
+    .project.flip .media { order: 2; }
+    .project h3 { font-size: 24px; margin: 0 0 6px; }
+    .project .role { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+    .project ul { margin: 14px 0 0; padding-left: 20px; color: #c9d1d9; font-size: 15px; }
+    .project li { margin-bottom: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #1b2640; border: 1px solid var(--line); color: #b6c2d3; }
+    .media { display: grid; gap: 10px; }
+    .media a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0d1117; }
+    .media img { width: 100%; height: auto; transition: transform .3s; }
+    .media a:hover img { transform: scale(1.02); }
+    .media.two { grid-template-columns: 2.2fr 1fr; align-items: start; }
+    .media.mobil { grid-template-columns: 1fr 1.42fr; align-items: start; }
+    .media figcaption, .caption { font-size: 13px; color: var(--faint); margin-top: 4px; }
+    .placeholder { display: grid; gap: 10px; padding: 22px; border-radius: 12px; border: 1px dashed #33425f; background: linear-gradient(135deg, rgba(47,129,247,.08), rgba(137,87,229,.08)); }
+    .placeholder .big { font-size: 40px; font-weight: 800; line-height: 1; }
+    .placeholder .row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .placeholder .row div { background: rgba(13,17,23,.6); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .placeholder small { color: var(--muted); }
+    @media (max-width: 900px) { .project { grid-template-columns: 1fr; } .project.flip .media { order: 0; } }
+    .note { color: var(--faint); font-size: 14px; margin-top: 6px; }
+
+    /* Stack */
+    .stack-row { margin-bottom: 22px; }
+    .stack-row h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+    .stack-row img { height: 48px; width: auto; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips span { padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; color: #c9d1d9; }
+    .chips.ai span { border-color: rgba(217,119,87,.45); background: rgba(217,119,87,.08); }
+
+    /* Experiencia */
+    .timeline { position: relative; margin-left: 10px; padding-left: 30px; border-left: 2px solid var(--line); }
+    .job { position: relative; margin-bottom: 34px; }
+    .job::before { content: ""; position: absolute; left: -38px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--blue); }
+    .job.now::before { border-color: var(--green); box-shadow: 0 0 0 5px rgba(63,185,80,.15); }
+    .job .when { font-family: var(--mono); font-size: 13px; color: var(--faint); }
+    .job h3 { margin: 2px 0 2px; font-size: 20px; }
+    .job .org { color: var(--muted); margin: 0 0 8px; }
+    .job ul { margin: 0; padding-left: 20px; color: #c9d1d9; font-size: 15px; }
+    .job li { margin-bottom: 4px; }
+
+    .edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 760px) { .edu { grid-template-columns: 1fr; } }
+
+    /* Contacto */
+    .contact { text-align: center; background: linear-gradient(135deg, rgba(47,129,247,.14), rgba(137,87,229,.14)); border: 1px solid var(--line); border-radius: 24px; padding: 48px 24px; }
+    .contact .ctas { justify-content: center; margin-top: 22px; }
+    footer { padding: 36px 0 48px; color: var(--faint); font-size: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#inicio"><span>JA</span> José Ángeles</a>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="#ia">IA</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Inicio -->
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Desarrollador Full Stack · Líder técnico</p>
+          <h1>José Alberto Yair <span class="grad">Ángeles Conde</span></h1>
+          <p class="lead">Construyo backends en <strong>PHP (Laravel)</strong> y <strong>Python (Django, FastAPI)</strong> para ERPs, e-commerce y puntos de venta. Desarrollo con <strong>agentes de IA</strong> todos los días, con pruebas y validación independiente en cada cambio.</p>
+          <div class="ctas">
+            <a class="btn primary" href="mailto:pospp43@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9zM19.3 7H4.7L12 11.4 19.3 7z"/></svg>
+              Escríbeme
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/jos%C3%A9-alberto-yair-%C3%A1ngeles-conde-17a540123/" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn" href="https://github.com/JAYACNexoDevs" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+              GitHub
+            </a>
+          </div>
+          <p class="status"><i></i> Estado de México · Disponible para trabajo remoto</p>
+        </div>
+
+        <div class="terminal" role="img" aria-label="Terminal que muestra el ciclo de un cambio con agentes: analizador, implementador, validador y coordinador, hasta el merge a main">
+          <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>agent-workflow</b></div>
+<pre><span class="t-g">$</span> <span class="t-w">ciclo --issue 214</span>
+<span class="t-g">✓</span> <span class="t-b">analizador   </span> criterios listos
+<span class="t-g">✓</span> <span class="t-b">implementador</span> PR #356 abierto
+<span class="t-g">✓</span> <span class="t-b">validador    </span> pruebas en verde
+<span class="t-g">✓</span> <span class="t-b">coordinador  </span> merge a main
+<span class="t-g">$</span> <span class="cursor"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Números -->
+    <section aria-labelledby="numeros-t" style="padding-top: 8px;">
+      <div class="wrap">
+        <h2 id="numeros-t" class="skip">En números</h2>
+        <div class="stats">
+          <div class="stat"><strong>7+</strong><span>años construyendo software en producción</span></div>
+          <div class="stat"><strong>7</strong><span>desarrolladores liderados en Grupo Panamotors</span></div>
+          <div class="stat"><strong>1,400+</strong><span>commits míos en 16 repositorios</span></div>
+          <div class="stat"><strong>5</strong><span>servicios en mi sandbox Docker de EnviaFlores</span></div>
+          <div class="stat"><strong>4</strong><span>roles de agentes en mi flujo del issue a main</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IA -->
+    <section id="ia">
+      <div class="wrap">
+        <p class="kicker">Cómo trabajo con IA</p>
+        <h2>No solo "uso ChatGPT": trabajo con un equipo de agentes</h2>
+        <p class="sub">Escribí mi propio flujo, el <strong>Agent Workflow Playbook</strong>, para llevar cada cambio del issue a <code>main</code> con roles separados, evidencia y validación independiente. Funciona con Claude Code y con Codex.</p>
+
+        <div class="flow">
+          <div class="step"><h3>Issue</h3><p>Una necesidad concreta y medible.</p></div>
+          <div class="step"><h3>Analizador</h3><p>Convierte el issue en criterios verificables.</p></div>
+          <div class="step"><h3>Implementador</h3><p>Rama exclusiva y PR con <code>Closes #N</code>.</p></div>
+          <div class="step"><h3>Validador</h3><p>Revisa de forma independiente, con pruebas locales.</p></div>
+          <div class="step ok"><h3>Coordinador</h3><p>Verifica el último SHA y hace el merge.</p></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><h3>Enrutamiento de modelos</h3><p>Cada tarea va al modelo más barato que la hace bien: ligero para lo mecánico, estándar para implementar y fuerte para analizar y validar.</p></div>
+          <div class="card"><h3>Skills y subagentes</h3><p>Skills propias de Claude Code que producen videos animados 2D/3D, editan videos grabados y revisan guiones contra políticas de plataformas.</p></div>
+          <div class="card"><h3>LLMs dentro de productos</h3><p>Asistente con OpenAI opcional, redacción de datos personales antes del prompt y topes de gasto de tokens con pausa automática.</p></div>
+          <div class="card"><h3>Automatización con guardas</h3><p>Un pipeline abre PRs propuestos por un LLM. Solo se fusionan si cada cambio trae su cita, no se suaviza ninguna regla y el CI pasa. Bloquea instrucciones escondidas.</p></div>
+          <div class="card"><h3>Revisión asistida</h3><p>Los agentes analizan issues, revisan código y comparan respuestas HTTP entre ramas en un sandbox Docker antes de cada PR.</p></div>
+          <div class="card"><h3>Reglas que no se rompen</h3><p>Nadie valida su propio cambio, tampoco un agente. Si la prueba no se ejecutó, no se dice que pasó. Un issue, un PR completo.</p></div>
+        </div>
+        <p class="quote">La IA me hace más rápido. La disciplina de pruebas, revisión y evidencia es lo que hace que el resultado sea confiable.</p>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos">
+      <div class="wrap">
+        <p class="kicker">Proyectos destacados</p>
+        <h2>Lo que he construido</h2>
+        <p class="sub">El código vive en repositorios privados de las organizaciones CodeWave Innovations, JAYAC Projects y Nexo Devs. Con gusto lo muestro en una entrevista.</p>
+
+        <article class="project">
+          <div>
+            <h3>POS multi-tenant</h3>
+            <p class="role">Proyecto de equipo · más de 1,800 commits · mis aportes: 160+ commits</p>
+            <div class="tags"><span>Laravel</span><span>PostgreSQL</span><span>Redis</span><span>React Native / Expo</span><span>Next.js</span><span>FastAPI</span><span>Docker</span></div>
+            <ul>
+              <li><strong>Inventario:</strong> kardex por producto con auditoría de movimientos, ajustes valorizados y reportes de merma con exportación.</li>
+              <li><strong>Seguridad:</strong> escáner de SQL inseguro en CI, saneamiento de archivos y logs, redacción de datos personales antes de llamar al LLM y pruebas negativas entre tenants.</li>
+              <li><strong>Arquitectura:</strong> contratos OpenAPI validados, lógica extraída a servicios y correlation IDs para observabilidad.</li>
+              <li><strong>UX:</strong> tokens de diseño, temas por color de acento y navegación responsive en web y móvil.</li>
+            </ul>
+          </div>
+          <figure class="media two" style="margin:0">
+            <a href="assets/pos-web.jpg"><img src="assets/pos-web.jpg" alt="POS: personalización de marca en la versión web, tema oscuro" loading="lazy" width="960" height="900"></a>
+            <a href="assets/pos-mobile.jpg"><img src="assets/pos-mobile.jpg" alt="POS: la misma pantalla en la app móvil" loading="lazy" width="390" height="844"></a>
+          </figure>
+        </article>
+
+        <article class="project flip">
+          <div>
+            <h3>MobilProject</h3>
+            <p class="role">Compraventa y reparación de dispositivos · 150 commits · autor único</p>
+            <div class="tags"><span>PHP 8.4</span><span>Laravel 12</span><span>Tailwind CSS 4</span><span>MySQL 8.4</span><span>Docker</span><span>OpenAI</span></div>
+            <ul>
+              <li>Inventario con kardex permanente y costo promedio, ventas mixtas, cortes de caja, garantías y venta con escáner.</li>
+              <li>Reparaciones con contratos PDF versionados, evidencia de firma, presupuesto y entrega.</li>
+              <li>Auditoría inalterable protegida con permisos y triggers de MySQL.</li>
+              <li>Roles configurables, catálogo público y asistente virtual con IA opcional.</li>
+            </ul>
+            <p class="note">Capturas del entorno de demostración, con datos ficticios.</p>
+          </div>
+          <figure class="media mobil" style="margin:0">
+            <a href="assets/mobilproject-resumen.png"><img src="assets/mobilproject-resumen.png" alt="MobilProject: panel de resumen del negocio" loading="lazy" width="1440" height="1468"></a>
+            <a href="assets/mobilproject-login.png"><img src="assets/mobilproject-login.png" alt="MobilProject: pantalla de acceso, tema oscuro" loading="lazy" width="1200" height="850"></a>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>Estudio de video con IA</h3>
+            <p class="role">Skills de Claude Code y app web · 250+ commits</p>
+            <div class="tags"><span>JavaScript</span><span>Python</span><span>Whisper</span><span>Blender</span><span>Claude Code</span><span>Docker</span></div>
+            <ul>
+              <li>Convierte una voz y un guion en un video animado narrado: marcas de tiempo con Whisper, tomas 2D y 3D con Blender, música, efectos y metadatos.</li>
+              <li>Editor automático de videos grabados: elige la mejor toma, quita muletillas, limpia la voz y entrega shorts y miniaturas.</li>
+              <li>Candado de políticas con revisión por LLM, registro de gasto por tarea con topes y pruebas con un Claude simulado.</li>
+            </ul>
+          </div>
+          <figure class="media" style="margin:0">
+            <a href="assets/videos-2d-estilos.jpg"><img src="assets/videos-2d-estilos.jpg" alt="La misma escena renderizada en 8 estilos 2D" loading="lazy" width="1960" height="564"></a>
+            <a href="assets/videos-3d-estilos.jpg"><img src="assets/videos-3d-estilos.jpg" alt="La misma escena renderizada en 8 looks 3D con Blender" loading="lazy" width="1960" height="564"></a>
+            <figcaption class="caption">La misma escena en 8 estilos 2D y en 8 looks 3D.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project flip">
+          <div>
+            <h3>Aurora Trading</h3>
+            <p class="role">Plataforma propia de gráficos y estrategias · 380+ commits</p>
+            <div class="tags"><span>TypeScript</span><span>Node.js 22</span><span>SQLite</span><span>Web Workers</span><span>Tauri (Rust)</span><span>Docker</span></div>
+            <ul>
+              <li>Motor de gráficos propio con Pine Script ejecutado en un Web Worker para no bloquear la interfaz.</li>
+              <li>Datos de Binance, Bybit y BingX con caché, historial paginado y reintentos con espera progresiva.</li>
+              <li>Cuentas, planes y suscripciones con cuotas exigidas por el servidor y panel de administración auditado.</li>
+              <li>Sistema de diseño con tokens y un check de CI que rechaza colores sueltos. App de escritorio con Tauri.</li>
+            </ul>
+          </div>
+          <div class="placeholder" aria-label="Cifras de Aurora Trading">
+            <div class="row">
+              <div><span class="big">79</span><br><small>herramientas de dibujo</small></div>
+              <div><span class="big">77</span><br><small>indicadores nativos</small></div>
+              <div><span class="big">3</span><br><small>exchanges conectados</small></div>
+              <div><span class="big">7</span><br><small>temporalidades, de 1m a 1D</small></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Bots de trading algorítmico</h3>
+            <p>Arquitectura hexagonal, backtesting con costos reales, walk-forward y Monte Carlo, OMS idempotente, kill switch, backups con SHA-256 y métricas Prometheus. 650+ commits.</p>
+          </div>
+          <div class="card">
+            <h3>Sandbox y pruebas de carga</h3>
+            <p>Sandbox Docker de un ecosistema e-commerce de 5 servicios con red interna y cola con reinicio automático, más pruebas de carga con Locust de punta a punta.</p>
+          </div>
+          <div class="card">
+            <h3>Agent Workflow Playbook</h3>
+            <p>Metodología reutilizable para desarrollar con agentes: contratos de rol, etiquetas de estado, validación proporcional y enrutamiento de modelos por costo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack">
+      <div class="wrap">
+        <p class="kicker">Stack técnico</p>
+        <h2>Con lo que trabajo</h2>
+        <p class="sub">En el día a día: PHP 8, Laravel, CakePHP, MySQL, Redis y Docker. También Python, Django, FastAPI, PostgreSQL y TypeScript.</p>
+
+        <div class="stack-row">
+          <h3>Back-End</h3>
+          <img src="https://skillicons.dev/icons?i=php,laravel,py,django,fastapi,nodejs&amp;theme=dark" alt="PHP, Laravel, Python, Django, FastAPI, Node.js" loading="lazy">
+        </div>
+        <div class="stack-row">
+          <h3>Front-End y móvil</h3>
+          <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,tauri&amp;theme=dark" alt="TypeScript, JavaScript, React Native, Next.js, Tailwind CSS, Tauri" loading="lazy">
+        </div>
+        <div class="stack-row">
+          <h3>Datos, infraestructura y observabilidad</h3>
+          <img src="https://skillicons.dev/icons?i=mysql,postgres,sqlite,redis,docker,aws,githubactions,linux,nginx,grafana,prometheus,sentry&amp;theme=dark" alt="MySQL, PostgreSQL, SQLite, Redis, Docker, AWS, GitHub Actions, Linux, Nginx, Grafana, Prometheus, Sentry" loading="lazy">
+        </div>
+        <div class="stack-row">
+          <h3>Calidad y gestión</h3>
+          <div class="chips"><span>CakePHP</span><span>Django REST Framework</span><span>OpenAPI</span><span>PHPUnit / Pest</span><span>Pytest</span><span>Locust</span><span>CI/CD</span><span>Jira</span><span>Code review</span></div>
+        </div>
+        <div class="stack-row">
+          <h3>Inteligencia artificial</h3>
+          <div class="chips ai"><span>Claude Code</span><span>Codex</span><span>OpenAI API</span><span>Whisper</span><span>Groq</span><span>Agentes y subagentes</span><span>Skills propias</span><span>Prompt engineering</span><span>Blender</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section id="experiencia">
+      <div class="wrap">
+        <p class="kicker">Experiencia</p>
+        <h2>Trayectoria</h2>
+        <p class="sub">Más de 7 años entre e-commerce, ERPs y sistemas internos.</p>
+
+        <div class="timeline">
+          <div class="job now">
+            <span class="when">11/2023 – hoy · Remoto</span>
+            <h3>Desarrollador Full Stack</h3>
+            <p class="org">EnviaFlores.com</p>
+            <ul>
+              <li>Backend de la tienda en línea con PHP, Laravel, CakePHP y MySQL, integrado con pagos, finanzas y procesamiento de pedidos.</li>
+              <li>Sandbox local aislado en Docker con 5 servicios, MySQL, Redis y daemon de colas propios.</li>
+              <li>Pruebas de carga con Locust que simulan los flujos completos de Web y App, del registro al pago.</li>
+              <li>Agentes de IA para análisis de issues, implementación, revisión de código y comparación de respuestas HTTP entre ramas.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <span class="when">06/2019 – 11/2023 · Atlacomulco, Edo. Méx.</span>
+            <h3>Líder técnico y Desarrollador Back-End</h3>
+            <p class="org">Grupo Panamotors · equipo de 7 personas</p>
+            <ul>
+              <li>Lideré a 7 desarrolladores en el ERP interno: requerimientos, tareas en Jira y revisión de código.</li>
+              <li>Módulos con Python, Django, DRF y PostgreSQL, y con PHP, Laravel y MySQL. APIs REST para integrar el ERP.</li>
+              <li>Infraestructura en AWS (EC2, S3, Route 53, IAM, Certificate Manager, Load Balancer) y servicios en Docker.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <span class="when">12/2017 – 06/2019</span>
+            <h3>Subjefe de Sistemas</h3>
+            <p class="org">Walmart de México (Bodega Aurrerá)</p>
+            <ul>
+              <li>Administración de mercancía mediante el ERP interno y atención de incidencias de los sistemas de la tienda.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <span class="when">01/2017 – 09/2017</span>
+            <h3>Desarrollador Web Jr</h3>
+            <p class="org">Iacsitec</p>
+            <ul>
+              <li>Sitio web de Corporate Cap (sector transporte) en WordPress, de los requerimientos a la publicación.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="edu" style="margin-top: 20px;">
+          <div class="card">
+            <h3>Educación</h3>
+            <p><strong style="color:var(--text)">Ingeniería en Sistemas Computacionales</strong> (Titulado)<br>Tecnológico de Estudios Superiores de Jocotitlán (TESJo)</p>
+            <p style="margin-top:10px">Platzi (2022): Curso Básico de Django · Python Intermedio · Curso Básico de Python.</p>
+          </div>
+          <div class="card">
+            <h3>Idiomas</h3>
+            <p>Español: nativo.<br>Inglés: básico (A2), lectura de documentación técnica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+      <div class="wrap">
+        <div class="contact">
+          <p class="kicker">Contacto</p>
+          <h2>¿Hablamos?</h2>
+          <p class="sub" style="margin: 0 auto;">Abierto a oportunidades remotas como Back-End / Full Stack Developer o Tech Lead, en equipos que quieran sacarle provecho real a la IA.</p>
+          <div class="ctas">
+            <a class="btn primary" href="mailto:pospp43@gmail.com">pospp43@gmail.com</a>
+            <a class="btn" href="https://www.linkedin.com/in/jos%C3%A9-alberto-yair-%C3%A1ngeles-conde-17a540123/" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/JAYACNexoDevs" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.youtube.com/@YairTechIA" rel="noopener">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">José Alberto Yair Ángeles Conde · Estado de México · 2026</div>
+  </footer>
+</body>
+</html>
